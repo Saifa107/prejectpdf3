@@ -1,0 +1,175 @@
+<div class="home-container">
+<app-adminsidebar [mode]="'full'"></app-adminsidebar>
+
+  <!-- Content -->
+  <main class="content center-content">
+    <div class="user-card">
+      <!-- Header -->
+      <div class="user-header">
+        <h2>จัดการผู้ใช้</h2>
+        <p>เพิ่ม / ลบ ผู้ใช้งานในระบบ</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button
+          [class.active]="activeTab === 'add'"
+          (click)="activeTab = 'add'">
+          ➕ เพิ่มผู้ใช้
+        </button>
+
+        <button
+          [class.active]="activeTab === 'delete'"
+          (click)="activeTab = 'delete'">
+          🗑️ ลบผู้ใช้
+        </button>
+      </div>
+
+      <!-- ADD USER -->
+      <div *ngIf="activeTab === 'add'" class="tab-content">
+
+        <!-- Username -->
+        <div class="form-group">
+          <label>ชื่อผู้ใช้ <span class="required">*</span></label>
+          <input
+            type="text"
+            [(ngModel)]="newUser.username"
+            placeholder="กรอกชื่อผู้ใช้"
+            required
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>อีเมล <span class="required">*</span></label>
+          <input
+            type="email"
+            [(ngModel)]="newUser.email"
+            placeholder="example@gmail.com"
+            required
+            (input)="onEmailInput($event)"
+          />
+          <small class="error" *ngIf="emailError">
+            ต้องเป็นภาษาอังกฤษและลงท้ายด้วย @gmail.com เท่านั้น
+          </small>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label>รหัสผ่าน <span class="required">*</span></label>
+          <input
+            type="password"
+            [(ngModel)]="newUser.password"
+            placeholder="อย่างน้อย 4 ตัวอักษร"
+            required
+          />
+
+          <!-- ความแข็งแรงของรหัสผ่าน (ยังอยู่) -->
+          <small
+            *ngIf="newUser.password"
+            [class]="getPasswordStrengthClass()"
+          >
+            ความแข็งแรง: {{ getPasswordStrength() }}
+          </small>
+
+          <small class="error" *ngIf="passwordError">
+            รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร
+          </small>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label>เบอร์โทร <span class="required">*</span></label>
+          <input
+            type="tel"
+            [(ngModel)]="newUser.phone"
+            placeholder="เบอร์โทร 10 หลัก"
+            maxlength="10"
+            inputmode="numeric"
+            (input)="onPhoneInput($event)"
+            required
+          />
+          <small class="error" *ngIf="phoneError">
+            เบอร์โทรต้องเป็นตัวเลข 10 หลัก
+          </small>
+        </div>
+
+        <!-- Type -->
+        <div class="form-group">
+          <label>สิทธิ์ผู้ใช้ <span class="required">*</span></label>
+          <select [(ngModel)]="newUser.type">
+            <option value="user">User (อาจารย์)</option>
+            <option value="admin">Admin (ผู้ดูแลระบบ)</option>
+          </select>
+        </div>
+
+        <!-- Submit -->
+        <div class="actions">
+          <button class="btn-submit" (click)="addUser()">
+            <span class="material-icons">person_add</span>
+            เพิ่มผู้ใช้
+          </button>
+        </div>
+      </div>
+
+      <!-- DELETE USER -->
+      <div *ngIf="activeTab === 'delete'" class="tab-content">
+        <div class="table-container">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>ชื่อผู้ใช้</th>
+                <th>อีเมล</th>
+                <th>เบอร์โทร</th>
+                <th>สิทธิ์</th>
+                <th>การจัดการ</th>
+              </tr>
+            </thead>
+
+            <tbody>
+          <tr *ngFor="let user of users" [class.disabled-row]="user.status === '0'">
+  <td>
+    {{ user.username }} 
+    <span *ngIf="user.status === '0'" class="status-label">(ปิดใช้งาน)</span>
+  </td>
+  <td>{{ user.email }}</td>
+  <td>{{ user.phone }}</td>
+  <td>
+    <span
+      class="badge"
+      [class.badge-admin]="user.type === 'admin'"
+      [class.badge-user]="user.type === 'user'"
+    >
+      {{ user.type === 'admin' ? 'Admin' : 'User' }}
+    </span>
+  </td>
+  <td>
+    <button 
+      *ngIf="user.status !== '0'" 
+      class="btn-delete" 
+      (click)="deleteUser(user.uid)"
+    >
+      <span class="material-icons">block</span> ปิดการใช้งาน
+    </button>
+
+    <button 
+    *ngIf="user.status === '0'" 
+    class="btn-activate" 
+    (click)="activateUser(user.uid)"
+  >
+    <span class="material-icons">check_circle</span> เปิดการใช้งาน
+  </button>
+  </td>
+</tr>
+
+              <tr *ngIf="users.length === 0">
+                <td colspan="5" class="no-data">ไม่มีข้อมูลผู้ใช้</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>

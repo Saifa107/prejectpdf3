@@ -1,0 +1,281 @@
+/* ================== Base ================== */
+:root {
+  --blue-main: #1A285F;
+  --blue-light: #eef1ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* ================== Layout ================== */
+.home-container {
+  display: flex;
+  height: 100vh;
+  background: #f2f2f2;
+  background: linear-gradient(180deg, #FEF2F4, #FEF2F4);
+}
+
+.content {
+  margin-left: 300px;
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* ================== Logo ================== */
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  cursor: pointer;
+  animation: slideFade 0.6s ease-out;
+}
+
+.logo-box:hover {
+  transform: scale(1.05);
+}
+
+.logo-icon {
+  font-size: 36px;
+  color: #ff5252;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ================== Animations ================== */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================== Page Title ================== */
+.content h2 {
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: var(--blue-main);
+}
+
+/* ================== Category Grid ================== */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.category-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  cursor: pointer;
+  transition: 0.25s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+.category-icon {
+  font-size: 48px;
+  color: var(--blue-main);
+  margin-bottom: 8px;
+   color: #1A285F;
+}
+
+/* ===== Text block (จัดให้ตรงแบบ JAE) ===== */
+.category-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.category-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+}
+
+.category-count {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  opacity: 0.85;
+}
+
+/* ================== Folder View ================== */
+.folder-view {
+  animation: fadeIn 0.3s ease;
+}
+
+/* ===== Folder Header ===== */
+.folder-header {
+  position: relative;
+  background: linear-gradient(135deg, #FF8BA7, #FF8BA7);
+  color: white;
+  padding: 72px 28px 32px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+}
+
+.folder-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.folder-big-icon {
+  font-size: 56px;
+  opacity: 0.9;
+}
+
+/* ===== Folder Text ===== */
+.folder-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.folder-text h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.folder-count {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* ===== Back Button ===== */
+.back-folder-btn {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: white;
+
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.back-folder-btn:hover {
+  background: rgb(220, 34, 34);
+  color: var(--blue-main);
+  transform: translateX(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+/* ================== File Grid ================== */
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.file-card {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: 0.25s;
+  
+}
+
+.file-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.file-icon-box {
+  background: var(--blue-light);
+  color: var(--blue-main);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1A285F; /* น้ำเงิน */
+}
+
+.file-detail {
+  flex: 1;
+}
+
+.file-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.file-size {
+  font-size: 12px;
+  color: #777;
+}
+
+.open-icon {
+  color: #999;
+}
+
+/* ================== Empty ================== */
+.empty-box {
+  margin-top: 40px;
+  text-align: center;
+  color: #777;
+}
+
+.empty-box span {
+  font-size: 48px;
+  opacity: 0.6;
+}

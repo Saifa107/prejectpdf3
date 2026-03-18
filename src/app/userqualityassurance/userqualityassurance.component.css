@@ -1,0 +1,432 @@
+
+
+/* ===== Logo ===== */
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  font-size: 36px;
+  color: #ff5252;
+}
+
+.logo-text {
+  letter-spacing: 0.5px;
+}
+
+
+
+  :root {
+  --blue-main: #1A285F;     /* น้ำเงินเข้ม ทางการ */
+  --blue-soft: #3f51b5;    /* น้ำเงินนุ่ม */
+  --blue-light: #e8ecff;   /* พื้นหลังอ่อน */
+}
+
+
+
+
+/* ===== Layout ===== */
+.home-container {
+  display: flex;
+  height: 100vh;
+  background: linear-gradient(180deg, #f2f4f8, #e9edf5);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.content {
+   margin-left: 300px;
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* ===== Header ===== */
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 24px;
+}
+
+.page-title .material-icons {
+  font-size: 34px;
+  color: var(--accent);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  background: linear-gradient(135deg, #f3f6ff, #ffffff);
+  color: #1a285f;
+
+  border: 1px solid #d6dcf5;
+  border-radius: 999px;
+
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.back-link:hover {
+  background: #1a285f;
+  color: #ffffff;
+  transform: translateX(-4px);
+  box-shadow: 0 6px 18px rgba(26, 40, 95, 0.25);
+}
+
+.back-link:active {
+  transform: translateX(-2px) scale(0.98);
+}
+
+.back-link::before {
+  
+  font-size: 16px;
+  transition: transform 0.25s;
+}
+
+.back-link:hover::before {
+  transform: translateX(-4px);
+}
+/* ===== Create Row ===== */
+.create-row {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+}
+
+.create-row input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* ===== Button ===== */
+.btn {
+  background: #1A285F;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #243a8f;
+}
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.folder-card {
+  background: linear-gradient(180deg, #ffffff, #f9fbff);
+  border-radius: 20px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    0 10px 24px rgba(26, 40, 95, 0.08),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  transition: 0.3s ease;
+}
+
+.folder-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(26,40,95,0.12),
+    transparent
+  );
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.folder-card:hover::after {
+  opacity: 1;
+}
+
+.folder-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 18px 36px rgba(26, 40, 95, 0.22);
+}
+
+.folder-icon {
+  font-size: 54px;
+  color: #1a285f;
+}
+
+.folder-name {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-main);
+}
+
+
+/* ===== File List ===== */
+.file-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.file-item {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  transition: 0.25s;
+}
+
+.file-item:hover {
+  transform: translateY(-4px);
+  background: #f3f6ff;
+  box-shadow: 0 12px 26px rgba(26, 40, 95, 0.18);
+}
+
+.file-item .material-icons {
+  color: #ff5252;
+}
+
+
+
+/* ===== File View Container ===== */
+.file-view {
+  background: linear-gradient(180deg, #ffffff, #f6f8ff);
+  border-radius: 24px;
+  padding: 28px;
+  margin-top: 20px;
+  box-shadow: 0 14px 30px rgba(26, 40, 95, 0.12);
+}
+
+
+/* ===== Header in Folder ===== */
+.folder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.folder-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.folder-title h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1A285F;
+}
+
+/* ===== Upload Box (Improved) ===== */
+.upload-box {
+  border: 2px dashed #cfd4e6;
+  background: #ffffff;
+  padding: 32px 20px;              /* ⬅ เพิ่มความสูง */
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.25s;
+  display: flex;                   /* ⬅ จัดกลางแน่นอน */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;               /* ⬅ กันขาด */
+}
+
+.upload-box:hover {
+  border-color: #1A285F;
+  background: #f1f4ff;
+}
+
+.upload-box input {
+  display: none;
+}
+
+.upload-icon {
+  font-size: 48px;
+  color: #1A285F;
+  margin-bottom: 10px;
+}
+
+.upload-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.upload-sub {
+  font-size: 13px;
+  color: #777;
+  margin-top: 4px;
+}
+
+
+/* ===== File Card ===== */
+.file-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.file-item {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: 0.2s;
+}
+
+.file-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.file-item span.material-icons {
+  font-size: 36px;
+  color: #ff5252;
+}
+
+.file-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.search-row {
+  margin-bottom: 2rem;
+}
+
+.search-box {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-box .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 20px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 45px 12px 45px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+
+
+.search-box .clear-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.search-box .clear-icon:hover {
+  color: #333;
+}
+
+.empty-text {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--text-sub);
+}
+
+/* ===== Read only folder ===== */
+.folder-card.readonly {
+  cursor: pointer;
+}
+
+.folder-card.readonly:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(26, 40, 95, 0.18);
+}
+
+/* ===== File view only ===== */
+.file-item.view-only {
+  cursor: pointer;
+}
+
+.file-item.view-only:hover {
+  background: #f4f7ff;
+}
+
+/* ===== Pretty back button ===== */
+.pretty-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), #243a8f);
+  color: white;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pretty-back .material-icons {
+  font-size: 20px;
+}
+
+.pretty-back:hover {
+  transform: translateX(-6px);
+  box-shadow: 0 10px 22px rgba(26, 40, 95, 0.35);
+}
+

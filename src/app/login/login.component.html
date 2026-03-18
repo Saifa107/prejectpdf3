@@ -1,0 +1,36 @@
+<div class="container">
+  <!-- ซ้าย -->
+  <div class="left">
+  <p class="subtitle">ยินดีต้อนรับ</p>
+  <img src="logo.png" class="logo">
+  <h1>My PDF</h1>
+</div>
+
+
+  <!-- ขวา -->
+  <div class="right">
+    <div class="login-box">
+  <h2>เข้าสู่ระบบ</h2>
+
+  <div class="field">
+    <label>อีเมล/ชื่อผู้ใช้</label>
+    <div class="input-center">
+    <input type="text" placeholder="กรอกอีเมล" [(ngModel)]="email">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>รหัสผ่าน</label>
+    <div class="input-center">
+    <input type="password" placeholder="กรอกรหัสผ่าน" [(ngModel)]="password">
+    </div>
+  </div>
+
+  <button (click)="login()">เข้าสู่ระบบ</button>
+ 
+
+</div>
+
+
+  </div>
+</div>

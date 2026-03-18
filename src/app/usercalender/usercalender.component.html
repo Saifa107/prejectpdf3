@@ -1,0 +1,153 @@
+<div class="home-container">
+<app-sidebar [mode]="'full'"></app-sidebar>
+<!-- Content -->
+  <main class="content center-content">
+    <div class="calendar-card">
+      <!-- Header with Month/Year Selector -->
+      <div class="calendar-header">
+        <h2>ปฏิทินเอกสาร</h2>
+        
+        <div class="month-selector">
+          <button class="nav-btn" (click)="previousMonth()">
+            <span class="material-icons">chevron_left</span>
+          </button>
+
+          <div class="month-year-picker">
+            <select [(ngModel)]="currentMonth" (change)="onMonthChange()">
+              <option *ngFor="let month of monthNames; let i = index" [value]="i">
+                {{ month }}
+              </option>
+            </select>
+
+            <select [(ngModel)]="currentYear" (change)="onMonthChange()">
+              <option *ngFor="let yr of years" [value]="yr">
+                {{ yr + 543 }}
+              </option>
+            </select>
+          </div>
+
+          <button class="nav-btn" (click)="nextMonth()">
+            <span class="material-icons">chevron_right</span>
+          </button>
+
+          <button class="today-btn" (click)="goToToday()">
+            วันนี้
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="calendar-summary">
+        <!-- Admin -->
+        <div class="summary-box admin" *ngIf="role === 'admin'">
+          <span class="material-icons">upload_file</span>
+          <div>
+            <p class="number">{{ totalSent }}</p>
+            <span>เอกสารที่ถูกส่งทั้งหมด</span>
+          </div>
+        </div>
+
+        <!-- User -->
+        <div class="summary-box user" *ngIf="role === 'user'">
+          <span class="material-icons">inbox</span>
+          <div>
+            <p class="number">{{ todayReceived }}</p>
+            <span>เอกสารที่ได้รับวันนี้</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar Body -->
+      <div class="calendar-body">
+        <!-- Day Names -->
+        <div class="calendar-grid">
+          <div class="day-name" *ngFor="let d of days">
+            {{ d }}
+          </div>
+
+          <!-- Calendar Days -->
+         <div
+            class="day-cell"
+            *ngFor="let day of calendarDays"
+            [class.today]="day.isToday"
+            [class.has-doc]="day.documentCount > 0"
+            [class.other-month]="!day.isCurrentMonth"
+            (click)="onDayClick(day)"
+          >
+            <div class="day-header">
+              <span class="date">{{ day.date }}</span>
+              <span class="badge" *ngIf="day.documentCount > 0">
+                {{ day.documentCount }}
+              </span>
+            </div>
+
+            <div class="cell-docs" *ngIf="day.documents.length > 0">
+              
+              <div 
+                class="cell-doc-item" 
+                *ngFor="let doc of day.documents | slice:0:3"
+                [title]="doc.file_name"
+                (click)="$event.stopPropagation(); openDocument(doc.file_url)"
+              >
+                {{ doc.file_name }}
+              </div>
+
+              <div class="cell-doc-more" *ngIf="day.documents.length > 3">
+                + เพิ่มเติมอีก {{ day.documents.length - 3 }} รายการ
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="calendar-legend">
+        <div class="legend-item">
+          <div class="legend-color today-color"></div>
+          <span>วันนี้</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color has-doc-color"></div>
+          <span>มีเอกสาร</span>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>📅 เอกสารวันที่ {{ selectedDateText }}</h3>
+        <button class="close-btn" (click)="closeModal()">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="document-list">
+          <div 
+            class="document-item" 
+            *ngFor="let doc of selectedDocuments"
+            (click)="openDocument(doc.file_url)"
+          >
+            <div class="doc-icon">
+              <span class="material-icons">description</span>
+            </div>
+            <div class="doc-info">
+              <div class="doc-title">{{ doc.file_name }}</div>
+              <div class="doc-meta">
+                <span class="status-badge" [class.sent]="doc.statue === '1'">
+                  {{ doc.statue === '1' ? 'ส่งแล้ว' : 'ได้รับ' }}
+                </span>
+              </div>
+            </div>
+            <span class="material-icons arrow-icon">open_in_new</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-close" (click)="closeModal()">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+</div>
